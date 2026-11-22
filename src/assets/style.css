@@ -335,3 +335,23 @@ footer {
 .profile-dropdown a:hover {
     color: #31b9eb;
 }
+
+/* Signup form layout */
+.login-form .form-row {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 15px;
+}
+
+.login-form .form-row label {
+  width: 80px;
+  flex-shrink: 0;
+}
+
+.login-form .form-row .login-input {
+  flex: 1;
+  min-width: 0;
+  width: auto;
+  margin: 0;
+}
