@@ -81,7 +81,7 @@ main {
     justify-content: space-between;
     align-items: center;
     margin: 10px auto 0;
-    background-color: #90e1fb;
+    background-color: #a3cbe8;
     padding: 0.8rem 2%;
     border-top: 2px solid #ffffff;
     border-left: 2px solid #ffffff;
@@ -157,7 +157,7 @@ main {
     align-items: center;
     padding: 2rem;
     gap: 10px;
-    background-color: #ffb6c1;
+    background-color: #ffe4ec;
     width: 100%;
     max-width: 400px;
 }
@@ -355,3 +355,106 @@ footer {
   width: auto;
   margin: 0;
 }
+
+/* More styled corners */
+
+
+.header {
+    border-radius: 22px;
+}
+
+
+.login-box {
+    border-radius: 28px;
+}
+
+
+.add-post-box {
+    border-radius: 28px;
+}
+
+
+.post {
+    border-radius: 24px;
+    overflow: hidden;
+}
+
+
+.post img {
+    border-radius: 16px;
+}
+
+
+.login-input {
+    border-radius: 12px;
+}
+
+
+.add-post-form textarea {
+    border-radius: 12px;
+}
+
+
+.login-button,
+.post-button {
+    border-radius: 14px;
+}
+
+
+.profile-dropdown {
+    border-radius: 16px;
+}
+
+
+#profile-button {
+    border-radius: 50%;
+}
+
+.add-post-form input[type="file"]::file-selector-button {
+    border-radius: 12px;
+    padding: 8px 12px;
+    cursor: pointer;
+}
+
+
+/* Floating navbar */
+
+.header {
+    position: sticky;
+    top: 12px;
+    z-index: 1000;
+
+    border-radius: 22px;
+
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+
+    transition: box-shadow 0.3s ease;
+}
+
+.header:hover {
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+}
+
+
+/* Gradient background */
+
+html {
+    min-height: 100%;
+    background: linear-gradient(
+        180deg,
+        #f7faf4 0%,
+        #edf4e6 20%,
+        #c4dda9 45%,
+        #91b993 75%,
+        #659b7d 100%
+    );
+    background-attachment: fixed;
+}
+
+body {
+    min-height: 100vh;
+    background: transparent;
+}
+
+
+
