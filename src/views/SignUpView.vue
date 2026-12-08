@@ -17,17 +17,40 @@
 
 <script>
 export default {
-  name: 'SignUpView',
-  data() {
-    return {
-      email: '',
-      password: ''
+    name: 'SignUpView',
+    data() {
+        return {
+            email: '',
+            password: '',
+            errorMsg: ''
+        };
+    },
+    methods: {
+        async handleSignup() {
+            this.errorMsg = '';
+            try {
+                const res = await fetch('http://localhost:3003/signup', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    credentials: 'include',
+                    body: JSON.stringify({
+                        email: this.email,
+                        password: this.password
+                    })
+                });
+
+                const data = await res.json();
+                if (!res.ok) {
+                    this.errorMsg = data.error || 'Signup failed';
+                    return;
+                }
+
+                localStorage.setItem('token', data.token);
+                this.$router.push('/');
+            } catch (err) {
+                this.errorMsg = 'Cannot reach server';
+            }
+        }
     }
-  },
-  methods: {
-    handleSignup() {
-      this.$router.push('/');
-    }
-  }
-}
+};
 </script>
