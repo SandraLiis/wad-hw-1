@@ -1,6 +1,8 @@
+//Loads postgre and .env
 const { Pool } = require('pg');
 require('dotenv').config();
 
+//Connects to the postgre db
 const pool = new Pool({
     user: process.env.DB_USER || 'postgres',
     password: process.env.DB_PASSWORD,
@@ -9,6 +11,7 @@ const pool = new Pool({
     database: process.env.DB_NAME || 'postgres',
 });
 
+//Creates the tables
 async function initDb() {
     await pool.query(`
         CREATE TABLE IF NOT EXISTS users (
@@ -27,4 +30,5 @@ async function initDb() {
     `);
 }
 
+//For index.js
 module.exports = { pool, initDb };
