@@ -1,5 +1,19 @@
 <template>
     <header class="header">
+        <router-link to="/">Home</router-link>
+        <span>|</span>
+        <router-link to="/contact">Contacts</router-link>
+    </header>
+</template>
+
+<script>
+export default {
+    name: 'AppHeader'
+}
+</script>
+
+<!-- <template>
+    <header class="header">
         <router-link v-if="!isLoggedIn" to="/signup">Signup</router-link>
 
         <router-link class="logo-link" to="/">ComMITS</router-link>
@@ -17,9 +31,9 @@
             </svg>
         </div>
     </header>
-</template>
+</template> -->
 
-<script>
+<!-- <script>
 export default {
     name: 'AppHeader',
     computed: {
@@ -28,4 +42,4 @@ export default {
         }
     }
 }
-</script>
+</script> -->

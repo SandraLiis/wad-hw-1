@@ -75,10 +75,39 @@ main {
 
 /* 2. NAVBAR / HEADER */
 
+/* 2. NAVBAR / HEADER */
+
 .header {
     display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
     width: 95%;
-    justify-content: space-between;
+    margin: 10px auto 0;
+    padding: 10px;
+    background-color: #bfbfbf;
+    border-radius: 10px;
+}
+
+.header,
+.header * {
+    font-family: monospace;
+    color: black;
+    font-size: 1.2rem;
+}
+
+.header a {
+    text-decoration: none;
+}
+
+.header a:hover {
+    text-decoration: underline;
+}
+
+ .header {
+    display: flex;
+    width: 95%;
+    /* justify-content: space-between; */
     align-items: center;
     margin: 10px auto 0;
     background-color: #a3cbe8;
@@ -102,6 +131,7 @@ main {
     fill: #000000;
 }
 
+/*
 .logo-link {
     font-weight: 700;
     letter-spacing: 2px;
@@ -139,8 +169,8 @@ main {
 
 @media (min-width: 850px) {
     .header { width: 50%; }
-    .logo-link { font-size: 2.5rem; }
-}
+    .logo-link { font-size: 2.5rem; } 
+}*/
 
 /* 3. LOGIN PAGE */
 

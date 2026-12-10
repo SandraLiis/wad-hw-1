@@ -1,5 +1,5 @@
 import { createStore } from 'vuex'
-import postsData from '@/assets/posts.json'
+//import postsData from '@/assets/posts.json'
 
 export default createStore({
   state: {
@@ -40,7 +40,40 @@ export default createStore({
 
   },
   actions: {
-    // Fetching the data
+    
+    // hw4
+    getPosts: async act => {
+        const response = await fetch('http://localhost:3003/posts', {
+            headers: {
+                'Authorization': 'Bearer ' + localStorage.getItem('token')
+            }
+        });
+
+        if (!response.ok) {
+            throw new Error('Failed to fetch posts');
+        }
+
+        const posts = await response.json();
+        act.commit('setPosts', posts);
+    },
+
+    deleteAllPosts: async act => {
+        const response = await fetch('http://localhost:3003/posts', {
+            method: 'DELETE',
+            headers: {
+                'Authorization': 'Bearer ' + localStorage.getItem('token')
+            }
+        });
+
+        if (response.ok) {
+            act.commit('setPosts', []);
+        } else {
+            throw new Error('Failed to delete posts');
+        }
+    }
+
+
+// Fetching the data
     // fetchAlt(context) {
     //    fetch('http://localhost:3000/Posts')
     //       .then((response) => response.json())
@@ -55,17 +88,17 @@ export default createStore({
     //       .catch(err => console.log(err.message))
     // },
     // Using imported data
-    getPosts: act => {
-        act.commit('setPosts', postsData)
-    },
+    // getPosts: act => {
+    //     act.commit('setPosts', postsData)
+    // },
 
 
-    increaseLikeCountAct: (act, postId) => {
-        act.commit("increaseLikeCount", postId)
-    },
-    resetLikesAct: act => {
-        act.commit("resetLikes")
-    }
+    // increaseLikeCountAct: (act, postId) => {
+    //     act.commit("increaseLikeCount", postId)
+    // },
+    // resetLikesAct: act => {
+    //     act.commit("resetLikes")
+    // }
 
   },
   modules: {

@@ -1,5 +1,21 @@
 <template>
   <div class="posts-container">
+    <div v-for="post in posts"
+         :key="post.id"
+         class="post"
+         @click="$router.push('/posts/' + post.id)">
+
+      <header>
+        <span class="post-date">{{ post.date }}</span>
+      </header>
+
+      <p class="post-body">{{ post.body }}</p>
+    </div>
+  </div>
+</template>
+
+<!-- <template>
+  <div class="posts-container">
     <div v-for="post in posts" :key="post.id" class="post">
       <header>
         <span>
@@ -17,7 +33,7 @@
       </div>
     </div>
   </div>
-</template>
+</template> -->
 
 <script>
 //import postsData from '@/assets/posts.json'
@@ -38,11 +54,11 @@ export default {
             return this.$store.state.posts
         }
     },
-    methods: {
-    increaseLikeCount: function(postId) {
-      this.$store.dispatch("increaseLikeCountAct", postId)
-    }
-    },
+    // methods: {
+    // increaseLikeCount: function(postId) {
+    //   this.$store.dispatch("increaseLikeCountAct", postId)
+    // }
+    // },
 
     mounted() {
         this.$store.dispatch('getPosts')
@@ -68,5 +84,9 @@ export default {
   .likes {
     display: flex;
     justify-content: space-between;
+  }
+
+  .post {
+    cursor: pointer;
   }
 </style>
